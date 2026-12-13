@@ -28,7 +28,7 @@
         {% endif %}
       </div>
     </form>
-    {% if gallery_form %}
+    {% if gallery_form and can_manage_movies %}
       <section>
         <h2>
           {% tr "Movie gallery" %}<span>.</span>

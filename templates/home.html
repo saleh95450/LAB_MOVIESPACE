@@ -98,7 +98,7 @@
       {% for movie in movies %}
         {% include "includes/movie_card.html" %}
       {% empty %}
-        <div class="empty">{% tr "Your cinema starts here." %} {% if can_manage_movies %}<a href="{% url 'movie_add' %}">{% tr "Add the first movie" %}</a>{% endif %}</div>
+        <div class="empty">{% tr "Your cinema starts here." %} {% if can_add_movies %}<a href="{% url 'movie_add' %}">{% tr "Add the first movie" %}</a>{% endif %}</div>
       {% endfor %}
     </div>
   </section>
@@ -117,7 +117,7 @@
       {% for actor in actors %}
         {% include "includes/actor_card.html" %}
       {% empty %}
-        <p>{% tr "No actors yet." %} {% if can_manage_movies %}<a href="{% url 'actor_add' %}">{% tr "Introduce someone" %}</a>{% endif %}</p>
+        <p>{% tr "No actors yet." %} {% if can_add_actors %}<a href="{% url 'actor_add' %}">{% tr "Introduce someone" %}</a>{% endif %}</p>
       {% endfor %}
     </div>
   </section>

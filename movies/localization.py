@@ -61,11 +61,16 @@ def name_query(query, kind):
 
 
 def context(request):
-    from accounts.permissions import is_movie_admin
+    from accounts.permissions import can_moderate_reviews, has_catalog_permission, is_movie_admin
     arabic = is_arabic()
     return {"is_arabic": arabic, "site_language": "ar" if arabic else "en",
             "ui_messages": UI if arabic else {},
-            "can_manage_movies": is_movie_admin(request.user)}
+            "can_manage_movies": is_movie_admin(request.user),
+            "can_moderate_reviews": can_moderate_reviews(request.user),
+            "is_editor": request.user.is_authenticated and request.user.groups.filter(name="Editors").exists(),
+            **{f"can_{action}_{model}s": has_catalog_permission(request.user, f"{app}.{action}_{model}")
+               for app, model in (("movies", "movie"), ("actors", "actor"))
+               for action in ("add", "change", "delete")}}
 
 
 def localize_form(form):

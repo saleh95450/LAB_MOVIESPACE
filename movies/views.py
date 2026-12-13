@@ -11,7 +11,8 @@ from django.views.decorators.http import require_GET, require_POST, require_http
 from django.views.decorators.cache import never_cache
 
 from actors.models import Actor
-from accounts.permissions import movie_admin_required
+from accounts.permissions import can_moderate_reviews, catalog_permission_required, movie_admin_required
+from django.core.exceptions import PermissionDenied
 from django.contrib.auth.views import redirect_to_login
 
 from .forms import GalleryForm, MovieForm, ReviewForm
@@ -221,7 +222,7 @@ def movie_detail(request, pk):
     )
 
 
-@movie_admin_required
+@catalog_permission_required("movies", "movie")
 def movie_form(request, pk=None):
     """Use the same validated form to add a movie or update an existing one."""
     movie = get_object_or_404(Movie, pk=pk) if pk else None
@@ -252,7 +253,18 @@ def movie_form(request, pk=None):
     )
 
 
-@movie_admin_required
+@require_POST
+@login_required
+def review_delete(request, pk, review_pk):
+    if not can_moderate_reviews(request.user):
+        raise PermissionDenied
+    review = get_object_or_404(Review, pk=review_pk, movie_id=pk)
+    review.delete()
+    messages.success(request, text("Review deleted successfully."))
+    return redirect(reverse("movie_detail", args=[pk]) + "#reviews")
+
+
+@catalog_permission_required("movies", "movie", "delete")
 def movie_delete(request, pk):
     movie = get_object_or_404(Movie, pk=pk)
     if request.method == "POST":

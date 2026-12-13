@@ -9,7 +9,7 @@
       </h1>
       <p>{% tr "Explore the people who make a film unforgettable." %}</p>
     </div>
-    {% if can_manage_movies %}<a class="button" href="{% url 'actor_add' %}">{% tr "+ Add Actor" %}</a>{% endif %}
+    {% if can_add_actors %}<a class="button" href="{% url 'actor_add' %}">{% tr "+ Add Actor" %}</a>{% endif %}
   </div>
   <form method="get" class="filters">
     <div class="grow">

@@ -12,7 +12,7 @@
   <aside class="member-sidebar">
     <section class="member-card">
       <div class="member-portrait">{% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="{% tr 'Profile photo' %}">{% else %}<span>{{ user.username|first|upper }}</span>{% endif %}</div>
-      <span class="member-badge">{% if can_manage_movies %}{% tr "Administrator" %}{% else %}{% tr "Cinema lover" %}{% endif %}</span>
+      <span class="member-badge">{% if can_manage_movies %}{% tr "Administrator" %}{% elif is_editor %}{% tr "Editor" %}{% elif can_moderate_reviews %}{% tr "Moderator" %}{% else %}{% tr "Cinema lover" %}{% endif %}</span>
       <h2>{{ user.get_full_name|default:user.username }}</h2><p class="member-handle" dir="ltr">@{{ user.username }}</p>
       <p class="member-bio">{% if profile.bio %}{{ profile.bio }}{% else %}{% tr "Your stories, your collection." %}{% endif %}</p>
       {% if profile.city %}<p class="member-city">⌖ {{ profile.city }}</p>{% endif %}

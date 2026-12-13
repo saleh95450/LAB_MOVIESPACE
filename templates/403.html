@@ -3,8 +3,8 @@
 {% block content %}
   <section class="empty auth-denied">
     <p class="eyebrow">403</p>
-    <h1>{% tr "Admin access only" %}</h1>
-    <p>{% tr "Only an administrator can manage movies, actors and gallery images." %}</p>
+    <h1>{% tr "Access restricted" %}</h1>
+    <p>{% tr "Your account does not have permission to perform this action." %}</p>
     <a class="button ghost" href="{% url 'movie_list' %}">{% tr "Explore movies" %}</a>
   </section>
 {% endblock %}

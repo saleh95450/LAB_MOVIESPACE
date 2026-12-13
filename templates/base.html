@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="{% static 'header.css' %}?v=corner-search">
     <link rel="stylesheet" href="{% static 'cards.css' %}?v=1">
     <link rel="stylesheet" href="{% static 'brand.css' %}?v=1">
-    <link rel="stylesheet" href="{% static 'auth.css' %}?v=profile-details">
+    <link rel="stylesheet" href="{% static 'auth.css' %}?v=moderation">
     <script src="{% static 'header.js' %}?v=1" defer></script>
   </head>
   <body class="{% block body_class %}{% endblock %}" data-watch-account="{{ user.is_authenticated|yesno:'true,false' }}" data-watch-api="{% url 'bookmarks' %}">
@@ -53,6 +53,8 @@
               <summary aria-label="{% tr 'Your account' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></summary>
               <div class="account-dropdown">
                 <strong>{{ user.get_username }}</strong>
+                {% if is_editor and not can_manage_movies %}<span>{% tr "Editor" %}</span>{% endif %}
+                {% if can_moderate_reviews and not can_manage_movies %}<span>{% tr "Moderator" %}</span>{% endif %}
                 <a href="{% url 'profile' %}">{% tr "Your profile" %}</a>
                 {% if can_manage_movies %}<span>{% tr "Administrator" %}</span><a href="{% url 'admin:index' %}">{% tr "Admin panel" %}</a>{% endif %}
                 <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">{% tr "Sign out" %}</button></form>

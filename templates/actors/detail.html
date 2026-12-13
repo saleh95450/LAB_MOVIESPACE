@@ -13,9 +13,9 @@
       {% if is_arabic %}<p class="original-title" lang="en" dir="ltr">{{ actor.name }}</p>{% endif %}
       <h2>{% tr "A little backstory" %}</h2>
       <p class="description">{{ actor.display_bio|linebreaksbr }}</p>
-      {% if can_manage_movies %}<div class="actions">
-        <a class="button ghost" href="{% url 'actor_edit' actor.pk %}">{% tr "Edit Actor" %}</a>
-        <a class="danger-link" href="{% url 'actor_delete' actor.pk %}">{% tr "Delete Actor" %}</a>
+      {% if can_change_actors or can_delete_actors %}<div class="actions">
+        {% if can_change_actors %}<a class="button ghost" href="{% url 'actor_edit' actor.pk %}">{% tr "Edit Actor" %}</a>{% endif %}
+        {% if can_delete_actors %}<a class="danger-link" href="{% url 'actor_delete' actor.pk %}">{% tr "Delete Actor" %}</a>{% endif %}
       </div>{% endif %}
     </div>
   </section>

@@ -1,6 +1,6 @@
 # MovieSpace
 
-The authentication lab adds registration and sign-in, associates new reviews with their signed-in author, and limits movie/actor creation, editing, deletion and gallery management to active staff/superusers. Public browsing remains available. Older anonymous reviews are preserved and labeled as legacy reviews. These requirements supersede the no-accounts rule in the original brief below.
+The authentication lab adds registration and sign-in and associates new reviews with their signed-in author. The latest permissions lab gives the **Editors** group view/add/change/delete permissions for movies and actors only, and the **Moderators** group permission to delete reviews only. Each action is checked on the server and its controls are shown only to authorized users. Active staff/superusers retain their existing access; separate gallery management remains restricted to them. Public browsing remains available. Older anonymous reviews are preserved and labeled as legacy reviews. These requirements supersede the no-accounts rule in the original brief below.
 
 The original project requirements are preserved below.
 

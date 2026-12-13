@@ -34,7 +34,7 @@
       <a class="feature-poster" href="{% url 'movie_detail' slide.movie.pk %}" tabindex="-1" aria-hidden="true"><img src="{{ slide.movie.featured_image.url }}" alt="" loading="lazy" width="126" height="189"></a>
     </div>
   {% empty %}
-    <div class="feature-copy"><h2>{% tr "Your cinema starts here." %}</h2>{% if can_manage_movies %}<a class="button feature-primary" href="{% url 'movie_add' %}">{% tr "Add the first movie" %}</a>{% endif %}</div>
+    <div class="feature-copy"><h2>{% tr "Your cinema starts here." %}</h2>{% if can_add_movies %}<a class="button feature-primary" href="{% url 'movie_add' %}">{% tr "Add the first movie" %}</a>{% endif %}</div>
   {% endfor %}
   {% if slides|length > 1 %}
     <div class="carousel-controls feature-controls">

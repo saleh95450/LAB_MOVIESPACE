@@ -10,7 +10,7 @@
       </h1>
       <p>{% tr "Big adventures, quiet moments, and everything in between." %}</p>
     </div>
-    {% if can_manage_movies %}<a class="button" href="{% url 'movie_add' %}">{% tr "+ Add Movie" %}</a>{% endif %}
+    {% if can_add_movies %}<a class="button" href="{% url 'movie_add' %}">{% tr "+ Add Movie" %}</a>{% endif %}
   </div>
   <form method="get" class="filters movie-filters">
     <div>

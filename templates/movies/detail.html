@@ -55,10 +55,10 @@
     <input id="share-url" type="url" readonly data-share-url>
   </div>
 </div>
-        {% if can_manage_movies %}<div class="film-management">
-          <a href="{% url 'movie_edit' movie.pk %}">{% tr "Edit Movie" %}</a>
-          <span aria-hidden="true">&middot;</span>
-          <a class="danger-link" href="{% url 'movie_delete' movie.pk %}">{% tr "Delete Movie" %}</a>
+        {% if can_change_movies or can_delete_movies %}<div class="film-management">
+          {% if can_change_movies %}<a href="{% url 'movie_edit' movie.pk %}">{% tr "Edit Movie" %}</a>{% endif %}
+          {% if can_change_movies and can_delete_movies %}<span aria-hidden="true">&middot;</span>{% endif %}
+          {% if can_delete_movies %}<a class="danger-link" href="{% url 'movie_delete' movie.pk %}">{% tr "Delete Movie" %}</a>{% endif %}
         </div>{% endif %}
       </div>
     </section>
@@ -106,6 +106,15 @@
           <span class="stars">★ {{ review.score }} / 5</span>
           <p>{{ review.text|linebreaksbr }}</p>
           <small>{{ review.created_at|date:'M j, Y' }}</small>
+          {% if can_moderate_reviews %}
+          <details class="review-moderation">
+            <summary>{% tr "Delete review" %}</summary>
+            <form method="post" action="{% url 'review_delete' movie.pk review.pk %}">
+              {% csrf_token %}<p>{% tr "Delete this review permanently?" %}</p>
+              <button type="submit">{% tr "Confirm deletion" %}</button>
+            </form>
+          </details>
+          {% endif %}
         </article>
       {% empty %}
         <p>{% tr "No reviews yet. Be the first to share your take." %}</p>

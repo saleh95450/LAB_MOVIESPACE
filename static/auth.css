@@ -40,3 +40,8 @@
 .profile-form .helptext { font-size: 12px; color: #aab4b3; }
 .profile-form .errorlist { color: #ffacac; }
 @media (max-width: 650px) { .profile-panel { grid-template-columns: 1fr; padding: 24px; gap: 12px; } }
+.review-moderation { margin-top: 16px; border-top: 1px solid #ffffff12; padding-top: 12px; }
+.review-moderation summary { color: #d5b299; cursor: pointer; font-size: 11px; }
+.review-moderation form { margin-top: 12px; }
+.review-moderation form p { font-size: 12px; color: #b8bfc0; }
+.review-moderation button { border: 1px solid #d58c7955; border-radius: 7px; padding: 8px 14px; color: #ffd0bf; background: #a64e3222; cursor: pointer; font-size: 11px; }
